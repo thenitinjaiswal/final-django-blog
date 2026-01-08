@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block title %}Register{% endblock title %}
+
+{% block content %}
+    <h1>Register</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit">Register</button>
+    </form>
+    <p style="margin-top: 1.5rem;">Already have an account? <a href="/users/login">Login here</a></p>
+{% endblock content %}

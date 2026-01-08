@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}Posts{% endblock title %}
+
+{% block content %}
+    <h1>Blog Posts</h1>
+    <div class="posts-container">
+        {% for post in posts %}
+            <div class="post-card">
+                <h2><a href="{% url 'posts:post_page' slug=post.slug %}">{{ post.title }}</a></h2>
+                <div class="post-meta">{{ post.date }}</div>
+                <p class="post-excerpt">{{ post.body|slice:":200" }}...</p>
+                <a href="{% url 'posts:post_page' slug=post.slug %}">Read More →</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock content %}

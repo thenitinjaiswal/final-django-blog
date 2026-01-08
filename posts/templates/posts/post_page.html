@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block title %}{{ post.title }}{% endblock title %}
+
+{% block content %}
+    {% if post.banner %}
+        <img src="{{ post.banner.url }}" alt="{{ post.title }}" class="post-banner">
+    {% endif %}
+    <article>
+        <h1>{{ post.title }}</h1>
+        <div class="article-meta">{{ post.date }}</div>
+        <div class="article-content">{{ post.body }}</div>
+    </article>
+{% endblock content %}
